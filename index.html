@@ -1,19 +1,194 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-<title>Generator Prompt Komik MI</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Prompt Komik Edukasi</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 15px;
+        }
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: #2c3e50;
+            margin-top: 0;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+            font-size: 20px;
+            text-align: center;
+        }
+        p.subtitle {
+            color: #7f8c8d;
+            font-size: 13px;
+            margin-top: -5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #34495e;
+            font-size: 14px;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        textarea {
+            resize: vertical;
+            height: 70px;
+        }
+        button {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #27ae60;
+        }
+        .output-section {
+            margin-top: 25px;
+            display: none;
+        }
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .output-header h3 {
+            margin: 0;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+        .btn-copy {
+            background-color: #3498db;
+            color: white;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 4px;
+            width: auto;
+            margin-top: 0;
+        }
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: monospace;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+    </style>
 </head>
-
 <body>
 
-<h1>Generator Prompt Komik MI</h1>
+<div class="container">
+    <h1>🎨 Generator Prompt Komik Pembelajaran</h1>
+    <p class="subtitle">Isi form untuk membuat Master Prompt komik otomatis, lalu tempelkan ke AI (ChatGPT / Claude / Gemini).</p>
+    
+    <div class="form-group">
+        <label for="cp">1. Capaian Pembelajaran (CP):</label>
+        <textarea id="cp" placeholder="Contoh: Peserta didik dapat memilah jenis sampah..."></textarea>
+    </div>
+    
+    <div class="form-group">
+        <label for="materi">2. Materi Spesifik:</label>
+        <input type="text" id="materi" placeholder="Contoh: Sampah Organik dan Anorganik">
+    </div>
+    
+    <div class="form-group">
+        <label for="guru">3. Karakter Guru:</label>
+        <input type="text" id="guru" placeholder="Contoh: Pak Umar, ramah, memakai kemeja batik">
+    </div>
+    
+    <div class="form-group">
+        <label for="siswa">4. Karakter Siswa:</label>
+        <input type="text" id="siswa" placeholder="Contoh: Budi, rambut pendek, seragam SD">
+    </div>
+    
+    <button onclick="generatePrompt()">⚡ Buat Master Prompt</button>
+    
+    <div class="output-section" id="outputSection">
+        <div class="output-header">
+            <h3>Hasil Prompt Siap Pakai:</h3>
+            <button class="btn-copy" onclick="copyToClipboard()">Salin Teks</button>
+        </div>
+        <pre id="outputText"></pre>
+    </div>
+</div>
 
-<p>Website sedang berhasil dibuat.</p>
+<script>
+    function generatePrompt() {
+        const cp = document.getElementById('cp').value.trim() || '[Belum diisi]';
+        const materi = document.getElementById('materi').value.trim() || '[Belum diisi]';
+        const guru = document.getElementById('guru').value.trim() || '[Belum diisi]';
+        const siswa = document.getElementById('siswa').value.trim() || '[Belum diisi]';
+        
+        const masterPrompt = `Bertindaklah sebagai Scriptwriter Komik Pendidikan profesional dan Expert Prompt Engineer AI Image Generator (seperti DALL-E 3, Midjourney, atau Grok).
 
-<button onclick="alert('Berhasil!')">
-Tes Tombol
-</button>
+Saya ingin Anda membuatkan alur cerita komik pembelajaran berdasarkan data berikut:
+- CP (Capaian Pembelajaran): ${cp}
+- Materi: ${materi}
+- Karakter Guru: ${guru}
+- Karakter Siswa: ${siswa}
+
+Ketentuan Struktur Komik:
+1. Buatkan cerita yang mengalir, edukatif, dan mudah dipahami, dibagi menjadi 5 sampai 7 halaman.
+2. Setiap halaman HANYA BERISI 1 PANEL BESAR (Fokus tunggal).
+3. AI harus menentukan Narasi latar, Dialog tokoh, dan mengonstruksi PROMPT GAMBAR AI yang detail dalam Bahasa Inggris untuk setiap halaman.
+4. Gaya visual gambar harus konsisten menggunakan format dasar prompt: "Cute 2D digital illustration, comic book style, bright colors, educational comic, [deskripsi detail suasana latar dan aksi karakter] --ar 4:3". Pastikan ciri fisik karakter guru dan siswa yang saya sebutkan di atas selalu tertulis jelas di setiap prompt gambar agar visualnya konsisten.
+
+Format output per halaman yang harus Anda tampilkan:
+
+### HALAMAN [Nomor Halaman]
+- **Narasi/Dialog:** (Masukkan teks cerita atau balon dialog di sini)
+- **Prompt Gambar AI:** (Tulis Prompt AI dalam Bahasa Inggris yang siap pakai di sini)
+
+Silakan buatkan rancangan komik utuhnya secara lengkap sekarang.`;
+
+        document.getElementById('outputText').innerText = masterPrompt;
+        document.getElementById('outputSection').style.display = 'block';
+        document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copyToClipboard() {
+        const textToCopy = document.getElementById('outputText').innerText;
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            alert('Prompt berhasil disalin! Sila tempel (paste) ke ChatGPT/Gemini.');
+        }).catch(err => {
+            alert('Gagal menyalin otomatis, silakan blok teks manual.');
+        });
+    }
+</script>
 
 </body>
 </html>
