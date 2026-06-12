@@ -7,8 +7,13 @@
 <title>Generator Prompt Komik MI</title>
 
 <style>
-body{
+
+*{
+box-sizing:border-box;
 font-family:Arial,sans-serif;
+}
+
+body{
 background:#f4f6f9;
 margin:0;
 padding:20px;
@@ -20,27 +25,40 @@ margin:auto;
 background:white;
 padding:20px;
 border-radius:15px;
-box-shadow:0 2px 10px rgba(0,0,0,0.1);
+box-shadow:0 2px 15px rgba(0,0,0,0.1);
 }
 
 h1{
 text-align:center;
 color:#0d6efd;
+margin-bottom:20px;
 }
 
 label{
+font-weight:bold;
 display:block;
 margin-top:15px;
-font-weight:bold;
 }
 
-input,textarea,select{
+input,
+textarea{
 width:100%;
 padding:10px;
 margin-top:5px;
 border:1px solid #ccc;
 border-radius:8px;
-box-sizing:border-box;
+}
+
+textarea{
+resize:vertical;
+}
+
+.preview{
+margin-top:10px;
+max-width:150px;
+border-radius:10px;
+display:none;
+border:1px solid #ddd;
 }
 
 button{
@@ -48,36 +66,37 @@ width:100%;
 padding:12px;
 margin-top:20px;
 border:none;
-border-radius:8px;
-background:#0d6efd;
-color:white;
+border-radius:10px;
 font-size:16px;
 cursor:pointer;
 }
 
-button:hover{
-background:#0b5ed7;
+.generate{
+background:#0d6efd;
+color:white;
 }
 
-#hasil{
-margin-top:20px;
+.copy{
+background:#198754;
+color:white;
 }
 
 .output{
+margin-top:20px;
 background:#eef5ff;
 padding:15px;
 border-radius:10px;
 white-space:pre-wrap;
-margin-bottom:15px;
 }
 
-.copyBtn{
-background:#198754;
-margin-top:10px;
+.section{
+margin-top:25px;
+padding-top:10px;
+border-top:1px solid #eee;
 }
+
 </style>
 </head>
-
 <body>
 
 <div class="container">
@@ -96,11 +115,26 @@ margin-top:10px;
 <label>Materi</label>
 <textarea id="materi" rows="4"></textarea>
 
+<div class="section">
+
+<h3>Karakter Siswa</h3>
+
 <label>Nama Karakter Siswa</label>
 <input type="text" id="siswa">
 
 <label>Deskripsi Karakter Siswa</label>
 <textarea id="siswaDesc" rows="3"></textarea>
+
+<label>Upload Foto Siswa</label>
+<input type="file" id="fotoSiswa" accept="image/*">
+
+<img id="previewSiswa" class="preview">
+
+</div>
+
+<div class="section">
+
+<h3>Karakter Guru</h3>
 
 <label>Nama Karakter Guru</label>
 <input type="text" id="guru">
@@ -108,7 +142,14 @@ margin-top:10px;
 <label>Deskripsi Karakter Guru</label>
 <textarea id="guruDesc" rows="3"></textarea>
 
-<button onclick="generatePrompt()">
+<label>Upload Foto Guru</label>
+<input type="file" id="fotoGuru" accept="image/*">
+
+<img id="previewGuru" class="preview">
+
+</div>
+
+<button class="generate" onclick="generatePrompt()">
 Generate Prompt
 </button>
 
@@ -118,21 +159,100 @@ Generate Prompt
 
 <script>
 
+// Preview Foto Siswa
+
+document.getElementById("fotoSiswa")
+.addEventListener("change", function(e){
+
+const file = e.target.files[0];
+
+if(file){
+
+const reader = new FileReader();
+
+reader.onload = function(ev){
+
+const img = document.getElementById("previewSiswa");
+
+img.src = ev.target.result;
+img.style.display = "block";
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+});
+
+// Preview Foto Guru
+
+document.getElementById("fotoGuru")
+.addEventListener("change", function(e){
+
+const file = e.target.files[0];
+
+if(file){
+
+const reader = new FileReader();
+
+reader.onload = function(ev){
+
+const img = document.getElementById("previewGuru");
+
+img.src = ev.target.result;
+img.style.display = "block";
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+});
+
 function generatePrompt(){
 
-let sekolah=document.getElementById("sekolah").value;
-let kelas=document.getElementById("kelas").value;
-let cp=document.getElementById("cp").value;
-let materi=document.getElementById("materi").value;
-let siswa=document.getElementById("siswa").value;
-let siswaDesc=document.getElementById("siswaDesc").value;
-let guru=document.getElementById("guru").value;
-let guruDesc=document.getElementById("guruDesc").value;
+const sekolah =
+document.getElementById("sekolah").value;
 
-let prompt=`
-Anda adalah ahli pembuatan komik pendidikan Madrasah Ibtidaiyah.
+const kelas =
+document.getElementById("kelas").value;
 
-DATA:
+const cp =
+document.getElementById("cp").value;
+
+const materi =
+document.getElementById("materi").value;
+
+const siswa =
+document.getElementById("siswa").value;
+
+const siswaDesc =
+document.getElementById("siswaDesc").value;
+
+const guru =
+document.getElementById("guru").value;
+
+const guruDesc =
+document.getElementById("guruDesc").value;
+
+const prompt = `
+
+Saya akan mengunggah foto siswa dan guru setelah prompt ini.
+
+TUGAS ANDA:
+
+1. Analisis foto siswa dan guru yang saya unggah.
+2. Buat deskripsi karakter yang rinci.
+3. Pertahankan wajah, warna kulit, rambut, dan ciri khas karakter.
+4. Gunakan karakter yang sama secara konsisten di seluruh halaman komik.
+5. Tentukan sendiri jumlah halaman yang diperlukan berdasarkan materi.
+6. Setiap halaman hanya berisi SATU ADEGAN BESAR.
+7. Target pembaca adalah siswa Madrasah Ibtidaiyah.
+8. Gunakan bahasa Indonesia yang sederhana dan mudah dipahami.
+
+DATA PEMBELAJARAN
 
 Nama Sekolah:
 ${sekolah}
@@ -146,22 +266,21 @@ ${cp}
 Materi:
 ${materi}
 
-Karakter Siswa:
+DATA KARAKTER
+
+Siswa:
 ${siswa}
+
+Deskripsi Awal:
 ${siswaDesc}
 
-Karakter Guru:
+Guru:
 ${guru}
+
+Deskripsi Awal:
 ${guruDesc}
 
-TUGAS:
-
-1. Analisis CP dan materi.
-2. Tentukan sendiri jumlah halaman yang diperlukan.
-3. Buat komik pendidikan untuk siswa MI.
-4. Satu adegan besar setiap halaman.
-5. Karakter harus konsisten di semua halaman.
-6. Untuk setiap halaman tampilkan:
+OUTPUT WAJIB:
 
 HALAMAN 1
 - Narasi
@@ -173,28 +292,45 @@ HALAMAN 2
 - Adegan
 - Prompt gambar lengkap
 
-dan seterusnya.
+HALAMAN 3
+- Narasi
+- Adegan
+- Prompt gambar lengkap
 
-Gunakan bahasa Indonesia yang mudah dipahami siswa MI.
+dan seterusnya hingga materi selesai.
+
+Pastikan setiap prompt gambar:
+- Vertikal
+- Full color
+- Ilustrasi buku pelajaran Indonesia
+- Ramah anak
+- Detail tinggi
+- Konsisten dengan foto referensi
+- Satu adegan besar per halaman
+
 `;
 
-document.getElementById("hasil").innerHTML=`
+document.getElementById("hasil").innerHTML = `
+
 <div class="output" id="promptArea">${prompt}</div>
 
-<button class="copyBtn" onclick="copyPrompt()">
+<button class="copy" onclick="copyPrompt()">
 Copy Prompt
 </button>
+
 `;
 
 }
 
 function copyPrompt(){
 
-let text=document.getElementById("promptArea").innerText;
+const text =
+document.getElementById("promptArea").innerText;
 
 navigator.clipboard.writeText(text);
 
 alert("Prompt berhasil disalin");
+
 }
 
 </script>
